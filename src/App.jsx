@@ -1,8 +1,14 @@
+import { useEffect, useState } from "react";
 import Layout from "./layouts/Layout";
 import MovieList from "./components/MovieList";
 import movies from "./data/movies";
 
 export default function App() {
+  const [watchlist, setWatchlist] = useState(movies);
+
+  useEffect(()=> {
+    localStorage.setItem("watchlist", JSON.stringify(watchlist));}, [watchlist]);
+
   return (
     <Layout>
       <div className="mb-6">
