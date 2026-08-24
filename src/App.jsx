@@ -1,13 +1,30 @@
-import { useEffect, useState } from "react";
-import Layout from "./layouts/Layout";
+import { useState } from "react";
+import AddMovieForm from "./components/AddMovieForm";
+import FilterBar from "./components/FilterBar";
 import MovieList from "./components/MovieList";
-import movies from "./data/movies";
+import SummaryBar from "./components/SummaryBar";
+import initialMovies from "./data/movies";
+import Layout from "./layouts/Layout";
+import {
+  addMovie,
+  deleteMovie,
+  filterMovies,
+  getMovieCounts,
+  toggleMovie,
+} from "./utils/watchlist";
 
 export default function App() {
-  const [watchlist, setWatchlist] = useState(movies);
+  const [movies, setMovies] = useState(initialMovies);
+  const [filter, setFilter] = useState("all");
 
-  useEffect(()=> {
-    localStorage.setItem("watchlist", JSON.stringify(watchlist));}, [watchlist]);
+  const visibleMovies = filterMovies(movies, filter);
+  const counts = getMovieCounts(movies);
+  const handleAddMovie = (input) =>
+    setMovies((current) => addMovie(current, input));
+  const handleToggleMovie = (id) =>
+    setMovies((current) => toggleMovie(current, id));
+  const handleDeleteMovie = (id) =>
+    setMovies((current) => deleteMovie(current, id));
 
   return (
     <Layout>
@@ -17,7 +34,16 @@ export default function App() {
           A collection of movies I've watched and want to watch.
         </p>
       </div>
-      <MovieList movies={movies} />
+      <AddMovieForm onAddMovie={handleAddMovie} />
+      <div className="mb-4 flex justify-end">
+        <FilterBar filter={filter} onFilterChange={setFilter} />
+      </div>
+      <SummaryBar counts={counts} />
+      <MovieList
+        movies={visibleMovies}
+        onToggleMovie={handleToggleMovie}
+        onDeleteMovie={handleDeleteMovie}
+      />
     </Layout>
   );
 }

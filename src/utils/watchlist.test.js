@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  addMovie,
+  deleteMovie,
+  filterMovies,
+  getMovieCounts,
+  toggleMovie,
+} from "./watchlist.js";
+
+const sample = [
+  { id: 1, title: "One", watched: false },
+  { id: 2, title: "Two", watched: true },
+];
+
+test("adds a normalized unwatched movie", () => {
+  const result = addMovie(sample, {
+    title: "Three",
+    poster: "poster.jpg",
+    year: "2024",
+    genre: "Drama",
+    rating: "8.5",
+  });
+
+  assert.equal(result.length, 3);
+  assert.deepEqual(result[2], {
+    id: 3,
+    title: "Three",
+    poster: "poster.jpg",
+    year: 2024,
+    genre: "Drama",
+    rating: 8.5,
+    watched: false,
+  });
+});
+
+test("toggles only the selected movie", () => {
+  const result = toggleMovie(sample, 1);
+
+  assert.equal(result[0].watched, true);
+  assert.equal(result[1].watched, true);
+});
+
+test("deletes only the selected movie", () => {
+  assert.deepEqual(deleteMovie(sample, 1), [sample[1]]);
+});
+
+test("filters watched and unwatched movies", () => {
+  assert.deepEqual(filterMovies(sample, "all"), sample);
+  assert.deepEqual(filterMovies(sample, "watched"), [sample[1]]);
+  assert.deepEqual(filterMovies(sample, "unwatched"), [sample[0]]);
+});
+
+test("counts total, watched, and unwatched movies", () => {
+  assert.deepEqual(getMovieCounts(sample), {
+    total: 2,
+    watched: 1,
+    unwatched: 1,
+  });
+});
