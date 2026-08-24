@@ -79,3 +79,14 @@ test("loads only supported saved filters", () => {
   assert.equal(loadFilter({ getItem: () => "invalid" }), "all");
   assert.equal(loadFilter({ getItem: () => null }), "all");
 });
+
+test("falls back when filter storage is unavailable", () => {
+  assert.equal(
+    loadFilter({
+      getItem: () => {
+        throw new Error("storage unavailable");
+      },
+    }),
+    "all",
+  );
+});

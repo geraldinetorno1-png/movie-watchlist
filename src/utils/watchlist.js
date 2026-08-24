@@ -59,6 +59,10 @@ export function loadMovies(storage, fallbackMovies) {
 }
 
 export function loadFilter(storage) {
-  const saved = storage.getItem("filter");
-  return ["all", "watched", "unwatched"].includes(saved) ? saved : "all";
+  try {
+    const saved = storage.getItem("filter");
+    return ["all", "watched", "unwatched"].includes(saved) ? saved : "all";
+  } catch {
+    return "all";
+  }
 }
