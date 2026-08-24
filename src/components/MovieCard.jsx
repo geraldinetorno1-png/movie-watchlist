@@ -7,7 +7,7 @@ export default function MovieCard({
   watched,
 }) {
   return (
-    <div className="card bg-base-100 shadow-xl">
+    <div className="card bg-base-100 shadow-xl transition-transform duration-300 hover:scale-105 hover:z-10">
       <figure>
         <img
           src={poster}
