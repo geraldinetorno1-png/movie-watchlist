@@ -46,3 +46,14 @@ export function getMovieCounts(movies) {
     unwatched: movies.length - watched,
   };
 }
+
+export function loadMovies(storage, fallbackMovies) {
+  try {
+    const saved = storage.getItem("movies");
+    if (saved === null) return fallbackMovies;
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : fallbackMovies;
+  } catch {
+    return fallbackMovies;
+  }
+}

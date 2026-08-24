@@ -5,6 +5,7 @@ import {
   deleteMovie,
   filterMovies,
   getMovieCounts,
+  loadMovies,
   toggleMovie,
 } from "./watchlist.js";
 
@@ -57,4 +58,15 @@ test("counts total, watched, and unwatched movies", () => {
     watched: 1,
     unwatched: 1,
   });
+});
+
+test("loads saved movies and preserves an empty saved list", () => {
+  assert.deepEqual(loadMovies({ getItem: () => JSON.stringify(sample) }, []), sample);
+  assert.deepEqual(loadMovies({ getItem: () => "[]" }, sample), []);
+});
+
+test("falls back when saved movies are missing or malformed", () => {
+  assert.deepEqual(loadMovies({ getItem: () => null }, sample), sample);
+  assert.deepEqual(loadMovies({ getItem: () => "bad json" }, sample), sample);
+  assert.deepEqual(loadMovies({ getItem: () => "{}" }, sample), sample);
 });

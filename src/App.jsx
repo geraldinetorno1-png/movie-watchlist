@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddMovieForm from "./components/AddMovieForm";
 import FilterBar from "./components/FilterBar";
 import MovieList from "./components/MovieList";
@@ -10,12 +10,17 @@ import {
   deleteMovie,
   filterMovies,
   getMovieCounts,
+  loadMovies,
   toggleMovie,
 } from "./utils/watchlist";
 
 export default function App() {
-  const [movies, setMovies] = useState(initialMovies);
+  const [movies, setMovies] = useState(() => loadMovies(localStorage, initialMovies));
   const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    localStorage.setItem("movies", JSON.stringify(movies));
+  }, [movies]);
 
   const visibleMovies = filterMovies(movies, filter);
   const counts = getMovieCounts(movies);
