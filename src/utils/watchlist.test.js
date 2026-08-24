@@ -5,6 +5,7 @@ import {
   deleteMovie,
   filterMovies,
   getMovieCounts,
+  loadFilter,
   loadMovies,
   toggleMovie,
 } from "./watchlist.js";
@@ -69,4 +70,12 @@ test("falls back when saved movies are missing or malformed", () => {
   assert.deepEqual(loadMovies({ getItem: () => null }, sample), sample);
   assert.deepEqual(loadMovies({ getItem: () => "bad json" }, sample), sample);
   assert.deepEqual(loadMovies({ getItem: () => "{}" }, sample), sample);
+});
+
+test("loads only supported saved filters", () => {
+  assert.equal(loadFilter({ getItem: () => "watched" }), "watched");
+  assert.equal(loadFilter({ getItem: () => "unwatched" }), "unwatched");
+  assert.equal(loadFilter({ getItem: () => "all" }), "all");
+  assert.equal(loadFilter({ getItem: () => "invalid" }), "all");
+  assert.equal(loadFilter({ getItem: () => null }), "all");
 });

@@ -10,17 +10,22 @@ import {
   deleteMovie,
   filterMovies,
   getMovieCounts,
+  loadFilter,
   loadMovies,
   toggleMovie,
 } from "./utils/watchlist";
 
 export default function App() {
   const [movies, setMovies] = useState(() => loadMovies(localStorage, initialMovies));
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState(() => loadFilter(localStorage));
 
   useEffect(() => {
     localStorage.setItem("movies", JSON.stringify(movies));
   }, [movies]);
+
+  useEffect(() => {
+    localStorage.setItem("filter", filter);
+  }, [filter]);
 
   useEffect(() => {
     document.title = `Movie Watchlist (${movies.length})`;
