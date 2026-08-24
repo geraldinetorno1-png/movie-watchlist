@@ -22,6 +22,10 @@ export default function App() {
     localStorage.setItem("movies", JSON.stringify(movies));
   }, [movies]);
 
+  useEffect(() => {
+    document.title = `Movie Watchlist (${movies.length})`;
+  }, [movies.length]);
+
   const visibleMovies = filterMovies(movies, filter);
   const counts = getMovieCounts(movies);
   const handleAddMovie = (input) =>
