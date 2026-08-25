@@ -16,7 +16,7 @@ The implementation will use clear student-level code with descriptive names and 
 
 The private key will be read from `import.meta.env.VITE_TMDB_API_KEY`. The local `.env` and `.env.local` files are already ignored. A committed `.env.example` will document the expected variable with an empty value.
 
-TMDB IDs will be stored as strings such as `tmdb-550`. Manually added movies use numeric IDs, so namespacing remote IDs prevents unrelated movies from accidentally sharing an ID.
+TMDB IDs will be stored using the numeric `tmdbMovie.id` value exactly as shown in the handout. Duplicate protection will compare that ID with the IDs already in the watchlist.
 
 ## Components
 
