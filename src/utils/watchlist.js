@@ -25,6 +25,10 @@ export function deleteMovie(movies, id) {
   return movies.filter((movie) => movie.id !== id);
 }
 
+export function clearMovies(movies, confirmClear) {
+  return confirmClear() ? [] : movies;
+}
+
 export function filterMovies(movies, filter) {
   if (filter === "watched") {
     return movies.filter((movie) => movie.watched);

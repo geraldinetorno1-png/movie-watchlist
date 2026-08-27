@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   addMovie,
+  clearMovies,
   deleteMovie,
   filterMovies,
   getMovieCounts,
@@ -45,6 +46,14 @@ test("toggles only the selected movie", () => {
 
 test("deletes only the selected movie", () => {
   assert.deepEqual(deleteMovie(sample, 1), [sample[1]]);
+});
+
+test("clears every movie after confirmation", () => {
+  assert.deepEqual(clearMovies(sample, () => true), []);
+});
+
+test("keeps every movie when clearing is cancelled", () => {
+  assert.strictEqual(clearMovies(sample, () => false), sample);
 });
 
 test("filters watched and unwatched movies", () => {

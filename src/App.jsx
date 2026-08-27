@@ -7,6 +7,7 @@ import initialMovies from "./data/movies";
 import Layout from "./layouts/Layout";
 import {
   addMovie,
+  clearMovies,
   deleteMovie,
   filterMovies,
   getMovieCounts,
@@ -39,6 +40,12 @@ export default function App() {
     setMovies((current) => toggleMovie(current, id));
   const handleDeleteMovie = (id) =>
     setMovies((current) => deleteMovie(current, id));
+  const handleClearAll = () =>
+    setMovies((current) =>
+      clearMovies(current, () =>
+        confirm("Clear your entire watchlist? This cannot be undone."),
+      ),
+    );
 
   return (
     <Layout>
@@ -52,7 +59,7 @@ export default function App() {
       <div className="mb-4 flex justify-end">
         <FilterBar filter={filter} onFilterChange={setFilter} />
       </div>
-      <SummaryBar counts={counts} />
+      <SummaryBar counts={counts} onClearAll={handleClearAll} />
       <MovieList
         movies={visibleMovies}
         onToggleMovie={handleToggleMovie}
